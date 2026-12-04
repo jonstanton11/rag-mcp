@@ -170,3 +170,7 @@ guarde lo que merezca recordarse.
 - Las búsquedas y llamadas a OpenAI se hacen en un hilo para no bloquear el servidor.
 - Los errores (clave ausente, fallo de la API) se devuelven al modelo con un mensaje claro.
 - Usa el SDK `mcp` 2.x (`MCPServer`); `server.py` también arranca con 1.x (`FastMCP`), aunque `test_local.py` necesita 2.x.
+
+## Licencia
+
+MIT. Ver [LICENSE](LICENSE).
