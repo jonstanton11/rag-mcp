@@ -1,0 +1,11 @@
+mcp>=2.0
+openai>=1.40
+numpy>=1.24
+pypdf>=4.0
+python-dotenv>=1.0
+
+# Solo si usas Pinecone (VECTOR_BACKEND=pinecone) o vas a migrar desde Pinecone:
+pinecone>=5.0
+
+# Solo para embeddings 100 % locales (EMBEDDING_PROVIDER=local):
+# sentence-transformers>=3.0

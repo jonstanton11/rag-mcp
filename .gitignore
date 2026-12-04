@@ -1,0 +1,19 @@
+# Claves
+.env
+
+# Datos locales: índice, memoria y documentos
+*.db
+*.db-journal
+pdfs/
+libros/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Otros
+*.log
+rag-mcp.zip
+.ipynb_checkpoints/
