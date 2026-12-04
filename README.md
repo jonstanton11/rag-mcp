@@ -66,16 +66,19 @@ Las **respuestas** se siguen generando con `gpt-4o-mini`, así que `OPENAI_API_K
 
 El índice es un único fichero que se copia, se respalda o se borra como cualquier otro, y no
 necesita servidor ni dependencias pesadas. La búsqueda es exacta (similitud coseno) y rápida.
-Con 20.000 fragmentos de 1536 dimensiones y 1000 caracteres de texto cada uno (decenas de libros),
-`python bench_indice.py` da en un PC de sobremesa con Windows:
+`python bench_indice.py --n <fragmentos>` (vectores de 1536 dimensiones, como los de
+`text-embedding-3-small`, y 1000 caracteres de texto por fragmento) da en un PC de sobremesa con Windows:
 
-| Medida | Resultado |
-|---|---|
-| Tamaño de `indice_local.db` | 175 MB |
-| Primera consulta (carga la matriz en memoria) | 0,3 s |
-| Consultas siguientes | 6,4 ms de mediana, 7,2 ms p95 |
+| Fragmentos | `indice_local.db` | Primera consulta (carga la matriz) | Consultas siguientes, mediana | p95 |
+|---:|---:|---:|---:|---:|
+| 5.000 | 44 MB | 75 ms | 2,4 ms | 3,3 ms |
+| 10.000 | 87 MB | 148 ms | 4,4 ms | 4,9 ms |
+| 20.000 | 175 MB | 318 ms | 6,5 ms | 7,7 ms |
+| 40.000 | 350 MB | 629 ms | 12,8 ms | 13,9 ms |
+| 80.000 | 700 MB | 1261 ms | 24,2 ms | 25,1 ms |
 
-A partir de ~1 millón de fragmentos conviene un índice aproximado (FAISS, Chroma, Qdrant).
+El coste crece en línea con el número de fragmentos. A partir de ~1 millón conviene un índice
+aproximado (FAISS, Chroma, Qdrant).
 
 ## 3. Conectarlo a un modelo
 
